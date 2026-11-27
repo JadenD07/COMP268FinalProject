@@ -1,0 +1,34 @@
+﻿{
+  "orderId": 678,
+  "customerId": 938,
+  "salespersonPersonId": 0,
+  "orderDate": "2013-01-12",
+  "expectedDeliveryDate": "0001-01-01",
+  "customerPurchaseOrderNumber": null,
+  "orderLines": [
+    {
+      "orderLineId": 1987,
+      "orderId": 678,
+      "description": "Developer joke mug - there are 10 types of people in the world (Black)",
+      "quantity": 4,
+      "unitPrice": 13,
+      "order": null
+    },
+    {
+      "orderLineId": 1988,
+      "orderId": 678,
+      "description": "Superhero action jacket (Blue) 3XL",
+      "quantity": 4,
+      "unitPrice": 34,
+      "order": null
+    },
+    {
+      "orderLineId": 1989,
+      "orderId": 678,
+      "description": "Furry gorilla with big eyes slippers (Black) M",
+      "quantity": 7,
+      "unitPrice": 32,
+      "order": null
+    }
+  ]
+}
