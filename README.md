@@ -7,7 +7,6 @@ WWI-API is a .NET Core Web API for Wide World Importers. It uses the repository 
 Team Diamond
 
 | Name | Role |
-| --- | --- |
 | Jaden Dijkstra | Developer |
 | Harsh Patel | Operations Specialist |
 
