@@ -1,12 +1,15 @@
 ## About WWI-API
 
-WWI-API is a .NET Core Web API for Wide World Importers. It uses the repository and service pattern, with a service layer that maps entities to DTOs. This sprint adds low inventory alerts for warehouse managers.
+WWI-API is a .NET 10 Web API for Wide World Importers. It uses repositories to get data and services to map entities to DTOs. The current API provides customer and order endpoints.
+
+Repository: https://github.com/JadenD07/COMP268FinalProject
 
 ## The Development Team
 
 Team Diamond
 
 | Name | Role |
+| --- | --- |
 | Jaden Dijkstra | Developer |
 | Harsh Patel | Operations Specialist |
 
@@ -16,11 +19,24 @@ The Inventory Management Dashboard gives Wide World Importers warehouse managers
 
 ## Current Features
 
-We are a team of 2, so we picked one user story: Low Inventory Alerts.
+The current code includes these endpoints:
+
+| Method | Route | Controller method | Response |
+| --- | --- | --- | --- |
+| GET | `/api/Customers` | `CustomersController.GetAll` | List of `CustomerDTO` objects |
+| GET | `/api/Customers/{id}` | `CustomersController.GetById` | One `CustomerDTO`, or 404 |
+| POST | `/api/Customers` | `CustomersController.Create` | Creates a customer and returns `CustomerDTO` with status 201 |
+| GET | `/api/Orders` | `OrdersController.GetAll` | List of `OrderDTO` objects; optional `customerId` query filter |
+| GET | `/api/Orders/{id}` | `OrdersController.GetById` | One `OrderDTO`, or 404 |
+| GET | `/WeatherForecast` | `WeatherForecastController.Get` | Sample weather data |
+
+`OrderDTO` includes a collection of `OrderLineDTO` objects. The customer and order endpoints use repository and service interfaces registered in `Program.cs`.
+
+Our planned user story is Low Inventory Alerts:
 
 "As a warehouse manager, I want to receive an alert when an item's inventory level falls below the minimum stock level, so that I can reorder the product before it runs out and affects customer orders."
 
-TODO: Add the real low inventory endpoint names and routes when they are implemented. No low inventory endpoints were found in the current code.
+Low inventory alerts are not implemented in the current code.
 
 ## Branching Convention
 
