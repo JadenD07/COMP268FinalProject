@@ -15,18 +15,19 @@ public partial class WideWorldContext : DbContext
         : base(options)
     {
     }
-
     public virtual DbSet<City> Cities { get; set; }
 
     public virtual DbSet<Customer> Customers { get; set; }
-
-    public virtual DbSet<DeliveryMethod> DeliveryMethods { get; set; }
 
     public virtual DbSet<Order> Orders { get; set; }
 
     public virtual DbSet<OrderLine> OrderLines { get; set; }
 
-    public virtual DbSet<Person> People { get; set; }
+    public virtual DbSet<StockItem> StockItems { get; set; }
+
+    public virtual DbSet<StockItemHolding> StockItemHoldings { get; set; }
+
+    public virtual DbSet<Supplier> Suppliers { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder.UseSqlServer("Name=ConnectionStrings:WWIConString");
@@ -74,15 +75,15 @@ public partial class WideWorldContext : DbContext
             entity
                 .ToTable("Customers", "Sales")
                 .ToTable(tb => tb.IsTemporal(ttb =>
-                {
-                    ttb.UseHistoryTable("Customers_Archive", "Sales");
-                    ttb
-                        .HasPeriodStart("ValidFrom")
-                        .HasColumnName("ValidFrom");
-                    ttb
-                        .HasPeriodEnd("ValidTo")
-                        .HasColumnName("ValidTo");
-                }));
+                    {
+                        ttb.UseHistoryTable("Customers_Archive", "Sales");
+                        ttb
+                            .HasPeriodStart("ValidFrom")
+                            .HasColumnName("ValidFrom");
+                        ttb
+                            .HasPeriodEnd("ValidTo")
+                            .HasColumnName("ValidTo");
+                    }));
 
             entity.HasIndex(e => e.AlternateContactPersonId, "FK_Sales_Customers_AlternateContactPersonID");
 
@@ -103,7 +104,7 @@ public partial class WideWorldContext : DbContext
             entity.HasIndex(e => e.CustomerName, "UQ_Sales_Customers_CustomerName").IsUnique();
 
             entity.Property(e => e.CustomerId)
-                .HasDefaultValueSql("(NEXT VALUE FOR [Sequences].[CustomerID])")
+                .HasDefaultValueSql("(NEXT VALUE FOR [Sequences].[CustomerID])", "DF_Sales_Customers_CustomerID")
                 .HasColumnName("CustomerID");
             entity.Property(e => e.AlternateContactPersonId).HasColumnName("AlternateContactPersonID");
             entity.Property(e => e.BillToCustomerId).HasColumnName("BillToCustomerID");
@@ -129,10 +130,6 @@ public partial class WideWorldContext : DbContext
             entity.Property(e => e.WebsiteUrl)
                 .HasMaxLength(256)
                 .HasColumnName("WebsiteURL");
-
-            entity.HasOne(d => d.AlternateContactPerson).WithMany(p => p.CustomerAlternateContactPeople)
-                .HasForeignKey(d => d.AlternateContactPersonId)
-                .HasConstraintName("FK_Sales_Customers_AlternateContactPersonID_Application_People");
 
             entity.HasOne(d => d.BillToCustomer).WithMany(p => p.InverseBillToCustomer)
                 .HasForeignKey(d => d.BillToCustomerId)
@@ -200,6 +197,7 @@ public partial class WideWorldContext : DbContext
                 .HasConstraintName("FK_Application_DeliveryMethods_Application_People");
         });
 
+
         modelBuilder.Entity<Order>(entity =>
         {
             entity.HasKey(e => e.OrderId).HasName("PK_Sales_Orders");
@@ -215,13 +213,13 @@ public partial class WideWorldContext : DbContext
             entity.HasIndex(e => e.SalespersonPersonId, "FK_Sales_Orders_SalespersonPersonID");
 
             entity.Property(e => e.OrderId)
-                .HasDefaultValueSql("(NEXT VALUE FOR [Sequences].[OrderID])")
+                .HasDefaultValueSql("(NEXT VALUE FOR [Sequences].[OrderID])", "DF_Sales_Orders_OrderID")
                 .HasColumnName("OrderID");
             entity.Property(e => e.BackorderOrderId).HasColumnName("BackorderOrderID");
             entity.Property(e => e.ContactPersonId).HasColumnName("ContactPersonID");
             entity.Property(e => e.CustomerId).HasColumnName("CustomerID");
             entity.Property(e => e.CustomerPurchaseOrderNumber).HasMaxLength(20);
-            entity.Property(e => e.LastEditedWhen).HasDefaultValueSql("(sysdatetime())");
+            entity.Property(e => e.LastEditedWhen).HasDefaultValueSql("(sysdatetime())", "DF_Sales_Orders_LastEditedWhen");
             entity.Property(e => e.PickedByPersonId).HasColumnName("PickedByPersonID");
             entity.Property(e => e.SalespersonPersonId).HasColumnName("SalespersonPersonID");
 
@@ -271,10 +269,10 @@ public partial class WideWorldContext : DbContext
             entity.HasIndex(e => new { e.StockItemId, e.PickingCompletedWhen }, "IX_Sales_OrderLines_Perf_20160301_02");
 
             entity.Property(e => e.OrderLineId)
-                .HasDefaultValueSql("(NEXT VALUE FOR [Sequences].[OrderLineID])")
+                .HasDefaultValueSql("(NEXT VALUE FOR [Sequences].[OrderLineID])", "DF_Sales_OrderLines_OrderLineID")
                 .HasColumnName("OrderLineID");
             entity.Property(e => e.Description).HasMaxLength(100);
-            entity.Property(e => e.LastEditedWhen).HasDefaultValueSql("(sysdatetime())");
+            entity.Property(e => e.LastEditedWhen).HasDefaultValueSql("(sysdatetime())", "DF_Sales_OrderLines_LastEditedWhen");
             entity.Property(e => e.OrderId).HasColumnName("OrderID");
             entity.Property(e => e.PackageTypeId).HasColumnName("PackageTypeID");
             entity.Property(e => e.StockItemId).HasColumnName("StockItemID");
@@ -285,6 +283,11 @@ public partial class WideWorldContext : DbContext
                 .HasForeignKey(d => d.OrderId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Sales_OrderLines_OrderID_Sales_Orders");
+
+            entity.HasOne(d => d.StockItem).WithMany(p => p.OrderLines)
+                .HasForeignKey(d => d.StockItemId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Sales_OrderLines_StockItemID_Warehouse_StockItems");
         });
 
         modelBuilder.Entity<Person>(entity =>
@@ -332,6 +335,135 @@ public partial class WideWorldContext : DbContext
                 .HasConstraintName("FK_Application_People_Application_People");
         });
 
+        modelBuilder.Entity<StockItem>(entity =>
+        {
+            entity.HasKey(e => e.StockItemId).HasName("PK_Warehouse_StockItems");
+
+            entity
+                .ToTable("StockItems", "Warehouse")
+                .ToTable(tb => tb.IsTemporal(ttb =>
+                    {
+                        ttb.UseHistoryTable("StockItems_Archive", "Warehouse");
+                        ttb
+                            .HasPeriodStart("ValidFrom")
+                            .HasColumnName("ValidFrom");
+                        ttb
+                            .HasPeriodEnd("ValidTo")
+                            .HasColumnName("ValidTo");
+                    }));
+
+            entity.HasIndex(e => e.ColorId, "FK_Warehouse_StockItems_ColorID");
+
+            entity.HasIndex(e => e.OuterPackageId, "FK_Warehouse_StockItems_OuterPackageID");
+
+            entity.HasIndex(e => e.SupplierId, "FK_Warehouse_StockItems_SupplierID");
+
+            entity.HasIndex(e => e.UnitPackageId, "FK_Warehouse_StockItems_UnitPackageID");
+
+            entity.HasIndex(e => e.StockItemName, "UQ_Warehouse_StockItems_StockItemName").IsUnique();
+
+            entity.Property(e => e.StockItemId)
+                .HasDefaultValueSql("(NEXT VALUE FOR [Sequences].[StockItemID])", "DF_Warehouse_StockItems_StockItemID")
+                .HasColumnName("StockItemID");
+            entity.Property(e => e.Barcode).HasMaxLength(50);
+            entity.Property(e => e.Brand).HasMaxLength(50);
+            entity.Property(e => e.ColorId).HasColumnName("ColorID");
+            entity.Property(e => e.OuterPackageId).HasColumnName("OuterPackageID");
+            entity.Property(e => e.RecommendedRetailPrice).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.SearchDetails).HasComputedColumnSql("(concat([StockItemName],N' ',[MarketingComments]))", false);
+            entity.Property(e => e.Size).HasMaxLength(20);
+            entity.Property(e => e.StockItemName).HasMaxLength(100);
+            entity.Property(e => e.SupplierId).HasColumnName("SupplierID");
+            entity.Property(e => e.Tags).HasComputedColumnSql("(json_query([CustomFields],N'$.Tags'))", false);
+            entity.Property(e => e.TaxRate).HasColumnType("decimal(18, 3)");
+            entity.Property(e => e.TypicalWeightPerUnit).HasColumnType("decimal(18, 3)");
+            entity.Property(e => e.UnitPackageId).HasColumnName("UnitPackageID");
+            entity.Property(e => e.UnitPrice).HasColumnType("decimal(18, 2)");
+
+            entity.HasOne(d => d.Supplier).WithMany(p => p.StockItems)
+                .HasForeignKey(d => d.SupplierId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Warehouse_StockItems_SupplierID_Purchasing_Suppliers");
+        });
+
+        modelBuilder.Entity<StockItemHolding>(entity =>
+        {
+            entity.HasKey(e => e.StockItemId).HasName("PK_Warehouse_StockItemHoldings");
+
+            entity.ToTable("StockItemHoldings", "Warehouse");
+
+            entity.Property(e => e.StockItemId)
+                .ValueGeneratedNever()
+                .HasColumnName("StockItemID");
+            entity.Property(e => e.BinLocation).HasMaxLength(20);
+            entity.Property(e => e.LastCostPrice).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.LastEditedWhen).HasDefaultValueSql("(sysdatetime())", "DF_Warehouse_StockItemHoldings_LastEditedWhen");
+
+            entity.HasOne(d => d.StockItem).WithOne(p => p.StockItemHolding)
+                .HasForeignKey<StockItemHolding>(d => d.StockItemId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("PKFK_Warehouse_StockItemHoldings_StockItemID_Warehouse_StockItems");
+        });
+
+        modelBuilder.Entity<Supplier>(entity =>
+        {
+            entity.HasKey(e => e.SupplierId).HasName("PK_Purchasing_Suppliers");
+
+            entity
+                .ToTable("Suppliers", "Purchasing")
+                .ToTable(tb => tb.IsTemporal(ttb =>
+                    {
+                        ttb.UseHistoryTable("Suppliers_Archive", "Purchasing");
+                        ttb
+                            .HasPeriodStart("ValidFrom")
+                            .HasColumnName("ValidFrom");
+                        ttb
+                            .HasPeriodEnd("ValidTo")
+                            .HasColumnName("ValidTo");
+                    }));
+
+            entity.HasIndex(e => e.AlternateContactPersonId, "FK_Purchasing_Suppliers_AlternateContactPersonID");
+
+            entity.HasIndex(e => e.DeliveryCityId, "FK_Purchasing_Suppliers_DeliveryCityID");
+
+            entity.HasIndex(e => e.DeliveryMethodId, "FK_Purchasing_Suppliers_DeliveryMethodID");
+
+            entity.HasIndex(e => e.PostalCityId, "FK_Purchasing_Suppliers_PostalCityID");
+
+            entity.HasIndex(e => e.PrimaryContactPersonId, "FK_Purchasing_Suppliers_PrimaryContactPersonID");
+
+            entity.HasIndex(e => e.SupplierCategoryId, "FK_Purchasing_Suppliers_SupplierCategoryID");
+
+            entity.HasIndex(e => e.SupplierName, "UQ_Purchasing_Suppliers_SupplierName").IsUnique();
+
+            entity.Property(e => e.SupplierId)
+                .HasDefaultValueSql("(NEXT VALUE FOR [Sequences].[SupplierID])", "DF_Purchasing_Suppliers_SupplierID")
+                .HasColumnName("SupplierID");
+            entity.Property(e => e.AlternateContactPersonId).HasColumnName("AlternateContactPersonID");
+            entity.Property(e => e.BankAccountBranch).HasMaxLength(50);
+            entity.Property(e => e.BankAccountCode).HasMaxLength(20);
+            entity.Property(e => e.BankAccountName).HasMaxLength(50);
+            entity.Property(e => e.BankAccountNumber).HasMaxLength(20);
+            entity.Property(e => e.BankInternationalCode).HasMaxLength(20);
+            entity.Property(e => e.DeliveryAddressLine1).HasMaxLength(60);
+            entity.Property(e => e.DeliveryAddressLine2).HasMaxLength(60);
+            entity.Property(e => e.DeliveryCityId).HasColumnName("DeliveryCityID");
+            entity.Property(e => e.DeliveryMethodId).HasColumnName("DeliveryMethodID");
+            entity.Property(e => e.DeliveryPostalCode).HasMaxLength(10);
+            entity.Property(e => e.FaxNumber).HasMaxLength(20);
+            entity.Property(e => e.PhoneNumber).HasMaxLength(20);
+            entity.Property(e => e.PostalAddressLine1).HasMaxLength(60);
+            entity.Property(e => e.PostalAddressLine2).HasMaxLength(60);
+            entity.Property(e => e.PostalCityId).HasColumnName("PostalCityID");
+            entity.Property(e => e.PostalPostalCode).HasMaxLength(10);
+            entity.Property(e => e.PrimaryContactPersonId).HasColumnName("PrimaryContactPersonID");
+            entity.Property(e => e.SupplierCategoryId).HasColumnName("SupplierCategoryID");
+            entity.Property(e => e.SupplierName).HasMaxLength(100);
+            entity.Property(e => e.SupplierReference).HasMaxLength(20);
+            entity.Property(e => e.WebsiteUrl)
+                .HasMaxLength(256)
+                .HasColumnName("WebsiteURL");
+        });
         modelBuilder.HasSequence<int>("BuyingGroupID", "Sequences").StartsAt(3L);
         modelBuilder.HasSequence<int>("CityID", "Sequences").StartsAt(38187L);
         modelBuilder.HasSequence<int>("ColorID", "Sequences").StartsAt(37L);

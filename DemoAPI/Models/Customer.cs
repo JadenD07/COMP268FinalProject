@@ -61,7 +61,6 @@ public partial class Customer
     public string PostalPostalCode { get; set; } = null!;
 
     public int LastEditedBy { get; set; }
-
     public virtual Person? AlternateContactPerson { get; set; }
     [JsonIgnore]
     public virtual Customer BillToCustomer { get; set; } = null!;

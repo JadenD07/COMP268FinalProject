@@ -30,4 +30,6 @@ public partial class OrderLine
     public DateTime LastEditedWhen { get; set; }
 
     public virtual Order Order { get; set; } = null!;
+
+    public virtual StockItem StockItem { get; set; } = null!;
 }
