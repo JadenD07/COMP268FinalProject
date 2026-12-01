@@ -1,4 +1,5 @@
 ﻿using DemoAPI.Service;
+using DemoAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DemoAPI.Controllers
@@ -33,14 +34,14 @@ namespace DemoAPI.Controllers
         }
 
         [HttpGet("{productId}/stock")]
-        public async Task<IActionResult> GetStockByProductId(int productId)
+        public async Task<IActionResult> GetStockByStockItemId(int stockItemId)
         {
-            var stock = await _service.GetStockByProductIdAsync(productId);
+            var stock = await _service.GetStockByStockItemIdAsync(stockItemId);
             return Ok(stock);
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateStock([FromBody] Stock stock)
+        public async Task<IActionResult> UpdateStock([FromBody] StockItem stock)
         {
             if (stock == null)
             {

@@ -32,11 +32,15 @@ namespace DemoAPI.Controllers
             return Ok(supplier);
         }
 
-        [HttpGet("{productId}/suppliers")]
-        public async Task<IActionResult> GetSuppliersByProductId(int productId)
+        [HttpGet("{stockItemId}/suppliers")]
+        public async Task<IActionResult> GetSupplierByStockItemId(int stockItemId)
         {
-            var suppliers = await _service.GetSuppliersByProductIdAsync(productId);
-            return Ok(suppliers);
+            var supplier = await _service.GetSupplierByStockItemIdAsync(stockItemId);
+            if (supplier == null)
+            {
+                return NotFound();
+            }
+            return Ok(supplier);
         }
     }
 }

@@ -3,6 +3,46 @@
   "WorkspaceRootPath": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\controllers\\stockcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:controllers\\stockcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\controllers\\suppliercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:controllers\\suppliercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\service\\istockservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:service\\istockservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\repositories\\isupplierrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:repositories\\isupplierrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\repositories\\supplierrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:repositories\\supplierrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\repositories\\istockrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:repositories\\istockrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\repositories\\stockrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:repositories\\stockrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\service\\stockservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:service\\stockservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\service\\isupplierservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:service\\isupplierservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\service\\supplierservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:service\\supplierservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|c:\\users\\jaden\\documents\\github\\comp268finalproject\\demoapi\\data\\dtos\\customerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7F9605AF-DB4E-4B6E-BBD8-5509D2EE7205}|DemoAPI.csproj|solutionrelative:data\\dtos\\customerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -106,11 +146,141 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 11,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ISupplierRepository.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\ISupplierRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\ISupplierRepository.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\ISupplierRepository.cs",
+              "RelativeToolTip": "Repositories\\ISupplierRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:36:22.12Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SupplierRepository.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\SupplierRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\SupplierRepository.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\SupplierRepository.cs",
+              "RelativeToolTip": "Repositories\\SupplierRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:36:01.597Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IStockRepository.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\IStockRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\IStockRepository.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\IStockRepository.cs",
+              "RelativeToolTip": "Repositories\\IStockRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:35:23.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 6,
+              "Title": "StockRepository.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\StockRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\StockRepository.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\StockRepository.cs",
+              "RelativeToolTip": "Repositories\\StockRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:35:08.067Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IStockService.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\IStockService.cs",
+              "RelativeDocumentMoniker": "Service\\IStockService.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\IStockService.cs",
+              "RelativeToolTip": "Service\\IStockService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:33:09.867Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "StockService.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\StockService.cs",
+              "RelativeDocumentMoniker": "Service\\StockService.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\StockService.cs",
+              "RelativeToolTip": "Service\\StockService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:32:48.569Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ISupplierService.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\ISupplierService.cs",
+              "RelativeDocumentMoniker": "Service\\ISupplierService.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\ISupplierService.cs",
+              "RelativeToolTip": "Service\\ISupplierService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:32:30.766Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "SupplierService.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\SupplierService.cs",
+              "RelativeDocumentMoniker": "Service\\SupplierService.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\SupplierService.cs",
+              "RelativeToolTip": "Service\\SupplierService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:31:59.843Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "StockController.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Controllers\\StockController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StockController.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Controllers\\StockController.cs",
+              "RelativeToolTip": "Controllers\\StockController.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAwDYAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:26:14.09Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SupplierController.cs",
+              "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Controllers\\SupplierController.cs",
+              "RelativeDocumentMoniker": "Controllers\\SupplierController.cs",
+              "ToolTip": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Controllers\\SupplierController.cs",
+              "RelativeToolTip": "Controllers\\SupplierController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T01:25:46.166Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "DeliveryMethod.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Models\\DeliveryMethod.cs",
               "RelativeDocumentMoniker": "Models\\DeliveryMethod.cs",
@@ -118,12 +288,11 @@
               "RelativeToolTip": "Models\\DeliveryMethod.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T22:12:44.201Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-24T22:12:44.201Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 15,
               "Title": "City.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Models\\City.cs",
               "RelativeDocumentMoniker": "Models\\City.cs",
@@ -131,12 +300,11 @@
               "RelativeToolTip": "Models\\City.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T22:11:45.357Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-24T22:11:45.357Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 21,
               "Title": "Person.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Models\\Person.cs",
               "RelativeDocumentMoniker": "Models\\Person.cs",
@@ -144,12 +312,11 @@
               "RelativeToolTip": "Models\\Person.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T22:10:35.297Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-24T22:10:35.297Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 28,
               "Title": "OrdersController.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Controllers\\OrdersController.cs",
               "RelativeDocumentMoniker": "Controllers\\OrdersController.cs",
@@ -157,12 +324,11 @@
               "RelativeToolTip": "Controllers\\OrdersController.cs",
               "ViewState": "AgIAABIAAAAAAAAAAAAowB4AAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-19T23:24:54.618Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-19T23:24:54.618Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 24,
               "Title": "OrderService.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\OrderService.cs",
               "RelativeDocumentMoniker": "Service\\OrderService.cs",
@@ -170,12 +336,11 @@
               "RelativeToolTip": "Service\\OrderService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-19T23:12:18.645Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-19T23:12:18.645Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 25,
               "Title": "IOrderService.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\IOrderService.cs",
               "RelativeDocumentMoniker": "Service\\IOrderService.cs",
@@ -183,12 +348,11 @@
               "RelativeToolTip": "Service\\IOrderService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-19T23:12:00.977Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-19T23:12:00.977Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 27,
               "Title": "OrderLineDTO.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Data\\DTOs\\OrderLineDTO.cs",
               "RelativeDocumentMoniker": "Data\\DTOs\\OrderLineDTO.cs",
@@ -196,12 +360,11 @@
               "RelativeToolTip": "Data\\DTOs\\OrderLineDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-19T16:03:24.904Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-19T16:03:24.904Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 29,
               "Title": "OrderDTO.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Data\\DTOs\\OrderDTO.cs",
               "RelativeDocumentMoniker": "Data\\DTOs\\OrderDTO.cs",
@@ -213,7 +376,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 22,
               "Title": "OrderLine.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Models\\OrderLine.cs",
               "RelativeDocumentMoniker": "Models\\OrderLine.cs",
@@ -221,12 +384,11 @@
               "RelativeToolTip": "Models\\OrderLine.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-19T15:34:33.358Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-19T15:34:33.358Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 17,
               "Title": "CustomerService.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\CustomerService.cs",
               "RelativeDocumentMoniker": "Service\\CustomerService.cs",
@@ -234,12 +396,11 @@
               "RelativeToolTip": "Service\\CustomerService.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAUwDcAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-19T14:36:36.919Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-19T14:36:36.919Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 18,
               "Title": "ICustomerService.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Service\\ICustomerService.cs",
               "RelativeDocumentMoniker": "Service\\ICustomerService.cs",
@@ -247,12 +408,11 @@
               "RelativeToolTip": "Service\\ICustomerService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-19T14:36:18.106Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-19T14:36:18.106Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 10,
               "Title": "CustomerDTO.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Data\\DTOs\\CustomerDTO.cs",
               "RelativeDocumentMoniker": "Data\\DTOs\\CustomerDTO.cs",
@@ -265,7 +425,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 12,
               "Title": "WideWorldContext.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Data\\WideWorldContext.cs",
               "RelativeDocumentMoniker": "Data\\WideWorldContext.cs",
@@ -273,12 +433,11 @@
               "RelativeToolTip": "Data\\WideWorldContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAE8BAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-19T14:25:45.591Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-19T14:25:45.591Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 32,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",
@@ -290,7 +449,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 19,
               "Title": "OrderRepository.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\OrderRepository.cs",
               "RelativeDocumentMoniker": "Repositories\\OrderRepository.cs",
@@ -298,12 +457,11 @@
               "RelativeToolTip": "Repositories\\OrderRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-15T17:51:17.922Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-15T17:51:17.922Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 30,
               "Title": "IOrdersRepository.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\IOrdersRepository.cs",
               "RelativeDocumentMoniker": "Repositories\\IOrdersRepository.cs",
@@ -315,7 +473,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 20,
               "Title": "ICustomerRepository.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\ICustomerRepository.cs",
               "RelativeDocumentMoniker": "Repositories\\ICustomerRepository.cs",
@@ -323,12 +481,11 @@
               "RelativeToolTip": "Repositories\\ICustomerRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-15T17:23:54.585Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-15T17:23:54.585Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 26,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
@@ -336,12 +493,11 @@
               "RelativeToolTip": "Data\\AppDbContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-15T17:16:03.906Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-15T17:16:03.906Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 14,
               "Title": "Customer.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Models\\Customer.cs",
               "RelativeDocumentMoniker": "Models\\Customer.cs",
@@ -349,12 +505,11 @@
               "RelativeToolTip": "Models\\Customer.cs",
               "ViewState": "AgIAADcAAAAAAAAAAAAuwD4AAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-15T16:13:20.156Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-15T16:13:20.156Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 33,
               "Title": "WeatherForecastController.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Controllers\\WeatherForecastController.cs",
               "RelativeDocumentMoniker": "Controllers\\WeatherForecastController.cs",
@@ -366,7 +521,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 31,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -378,7 +533,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 11,
               "Title": "CustomersController.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Controllers\\CustomersController.cs",
               "RelativeDocumentMoniker": "Controllers\\CustomersController.cs",
@@ -386,12 +541,11 @@
               "RelativeToolTip": "Controllers\\CustomersController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-15T16:23:13.563Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-15T16:23:13.563Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 23,
               "Title": "Order.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Models\\Order.cs",
               "RelativeDocumentMoniker": "Models\\Order.cs",
@@ -399,12 +553,11 @@
               "RelativeToolTip": "Models\\Order.cs",
               "ViewState": "AgIAABsAAAAAAAAAAAAkwDcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-15T16:14:01.27Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-15T16:14:01.27Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 13,
               "Title": "CustomerRepository.cs",
               "DocumentMoniker": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\Repositories\\CustomerRepository.cs",
               "RelativeDocumentMoniker": "Repositories\\CustomerRepository.cs",
@@ -412,8 +565,7 @@
               "RelativeToolTip": "Repositories\\CustomerRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-15T17:26:07.577Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-15T17:26:07.577Z"
             }
           ]
         }
