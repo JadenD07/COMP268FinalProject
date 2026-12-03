@@ -9,7 +9,7 @@ namespace DemoAPI.Controllers
     public class StockController : ControllerBase
     {
         private readonly IStockService _service;
-        
+
         public StockController(IStockService service)
         {
             _service = service;

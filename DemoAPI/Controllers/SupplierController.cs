@@ -8,7 +8,7 @@ namespace DemoAPI.Controllers
     public class SupplierController : ControllerBase
     {
         private readonly ISupplierService _service;
-        
+
         public SupplierController(ISupplierService service)
         {
             _service = service;

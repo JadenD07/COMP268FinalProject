@@ -6,6 +6,7 @@ namespace DemoAPI.Service
     public class StockService : IStockService
     {
         private readonly IStockRepository _repository;
+
         public StockService(IStockRepository stockRepository)
         {
             _repository = stockRepository;
@@ -18,16 +19,21 @@ namespace DemoAPI.Service
                 StockItemId = item.StockItemId,
                 StockItemName = item.StockItemName,
                 SupplierId = item.SupplierId,
-                Status = item.StockItemHolding == null ? "OutOfStock" : GetStockStatus(item.StockItemHolding.QuantityOnHand, item.StockItemHolding.ReorderLevel),
-                StockItemHolding = item.StockItemHolding ==null ? null: 
+                Status = item.StockItemHolding == null
+                    ? "OutOfStock"
+                    : GetStockStatus(
+                        item.StockItemHolding.QuantityOnHand,
+                        item.StockItemHolding.ReorderLevel
+                    ),
+                StockItemHolding = item.StockItemHolding == null ? null :
                     new StockItemHoldingDTO
-                {
-                    QuantityOnHand = item.StockItemHolding.QuantityOnHand,
-                    ReorderLevel = item.StockItemHolding.ReorderLevel,
-                    TargetStockLevel = item.StockItemHolding.TargetStockLevel,
-                    BinLocation = item.StockItemHolding.BinLocation,
-                    StockItemId = item.StockItemHolding.StockItemId
-                }
+                    {
+                        QuantityOnHand = item.StockItemHolding.QuantityOnHand,
+                        ReorderLevel = item.StockItemHolding.ReorderLevel,
+                        TargetStockLevel = item.StockItemHolding.TargetStockLevel,
+                        BinLocation = item.StockItemHolding.BinLocation,
+                        StockItemId = item.StockItemHolding.StockItemId
+                    }
             });
             return stockItemDTOs;
         }
@@ -43,7 +49,12 @@ namespace DemoAPI.Service
                 StockItemId = stockItem.StockItemId,
                 StockItemName = stockItem.StockItemName,
                 SupplierId = stockItem.SupplierId,
-                Status = stockItem.StockItemHolding == null ? "OutOfStock" : GetStockStatus(stockItem.StockItemHolding.QuantityOnHand, stockItem.StockItemHolding.ReorderLevel),
+                Status = stockItem.StockItemHolding == null
+                    ? "OutOfStock"
+                    : GetStockStatus(
+                        stockItem.StockItemHolding.QuantityOnHand,
+                        stockItem.StockItemHolding.ReorderLevel
+                    ),
                 StockItemHolding = stockItem.StockItemHolding == null ? null :
                     new StockItemHoldingDTO
                     {
@@ -66,12 +77,12 @@ namespace DemoAPI.Service
 
         private string GetStockStatus(int quantity, int reorderLevel)
         {
-            if(quantity <= 0)
+            if (quantity <= 0)
             {
                 return "OutOfStock";
             }
 
-            if(quantity <= reorderLevel)
+            if (quantity <= reorderLevel)
             {
                 return "Low";
             }
