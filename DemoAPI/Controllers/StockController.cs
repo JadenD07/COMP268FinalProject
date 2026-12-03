@@ -33,13 +33,6 @@ namespace DemoAPI.Controllers
             return Ok(stock);
         }
 
-        [HttpGet("{productId}/stock")]
-        public async Task<IActionResult> GetStockByStockItemId(int stockItemId)
-        {
-            var stock = await _service.GetStockByStockItemIdAsync(stockItemId);
-            return Ok(stock);
-        }
-
         [HttpPut]
         public async Task<IActionResult> UpdateStock([FromBody] StockItem stock)
         {

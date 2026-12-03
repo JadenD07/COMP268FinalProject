@@ -217,6 +217,128 @@
         }
       }
     },
+    "/api/Stock": {
+      "get": {
+        "tags": [
+          "Stock"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Stock"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockItem"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockItem"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockItem"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Stock/{id}": {
+      "get": {
+        "tags": [
+          "Stock"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Supplier": {
+      "get": {
+        "tags": [
+          "Supplier"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Supplier/{id}": {
+      "get": {
+        "tags": [
+          "Supplier"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Supplier/{stockItemId}/suppliers": {
+      "get": {
+        "tags": [
+          "Supplier"
+        ],
+        "parameters": [
+          {
+            "name": "stockItemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/WeatherForecast": {
       "get": {
         "tags": [
@@ -259,6 +381,174 @@
   },
   "components": {
     "schemas": {
+      "City": {
+        "type": "object",
+        "properties": {
+          "cityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cityName": {
+            "type": "string",
+            "nullable": true
+          },
+          "stateProvinceId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "latestRecordedPopulation": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "lastEditedBy": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Customer": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerName": {
+            "type": "string",
+            "nullable": true
+          },
+          "billToCustomerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerCategoryId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "buyingGroupId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "primaryContactPersonId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "alternateContactPersonId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "deliveryMethodId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "deliveryCityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "postalCityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "creditLimit": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "accountOpenedDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "standardDiscountPercentage": {
+            "type": "number",
+            "format": "double"
+          },
+          "isStatementSent": {
+            "type": "boolean"
+          },
+          "isOnCreditHold": {
+            "type": "boolean"
+          },
+          "paymentDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "faxNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryRun": {
+            "type": "string",
+            "nullable": true
+          },
+          "runPosition": {
+            "type": "string",
+            "nullable": true
+          },
+          "websiteUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryAddressLine1": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryAddressLine2": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryPostalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalAddressLine1": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalAddressLine2": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalPostalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastEditedBy": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "alternateContactPerson": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "deliveryCity": {
+            "$ref": "#/components/schemas/City"
+          },
+          "deliveryMethod": {
+            "$ref": "#/components/schemas/DeliveryMethod"
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            },
+            "nullable": true
+          },
+          "postalCity": {
+            "$ref": "#/components/schemas/City"
+          },
+          "primaryContactPerson": {
+            "$ref": "#/components/schemas/Person"
+          }
+        },
+        "additionalProperties": false
+      },
       "CustomerDTO": {
         "type": "object",
         "properties": {
@@ -312,6 +602,128 @@
         },
         "additionalProperties": false
       },
+      "DeliveryMethod": {
+        "type": "object",
+        "properties": {
+          "deliveryMethodId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "deliveryMethodName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastEditedBy": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "salespersonPersonId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pickedByPersonId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "contactPersonId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "backorderOrderId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "orderDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "expectedDeliveryDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "customerPurchaseOrderNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "isUndersupplyBackordered": {
+            "type": "boolean"
+          },
+          "comments": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryInstructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "internalComments": {
+            "type": "string",
+            "nullable": true
+          },
+          "pickingCompletedWhen": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastEditedBy": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastEditedWhen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "backorderOrder": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "contactPerson": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Customer"
+          },
+          "inverseBackorderOrder": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            },
+            "nullable": true
+          },
+          "lastEditedByNavigation": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "orderLines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            },
+            "nullable": true
+          },
+          "pickedByPerson": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "salespersonPerson": {
+            "$ref": "#/components/schemas/Person"
+          }
+        },
+        "additionalProperties": false
+      },
       "OrderDTO": {
         "type": "object",
         "properties": {
@@ -349,6 +761,68 @@
         },
         "additionalProperties": false
       },
+      "OrderLine": {
+        "type": "object",
+        "properties": {
+          "orderLineId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stockItemId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "packageTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "unitPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "taxRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "pickedQuantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pickingCompletedWhen": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastEditedBy": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastEditedWhen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "stockItem": {
+            "$ref": "#/components/schemas/StockItem"
+          }
+        },
+        "additionalProperties": false
+      },
       "OrderLineDTO": {
         "type": "object",
         "properties": {
@@ -374,6 +848,375 @@
           },
           "order": {
             "$ref": "#/components/schemas/OrderDTO"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Person": {
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "preferredName": {
+            "type": "string",
+            "nullable": true
+          },
+          "searchName": {
+            "type": "string",
+            "nullable": true
+          },
+          "isPermittedToLogon": {
+            "type": "boolean"
+          },
+          "logonName": {
+            "type": "string",
+            "nullable": true
+          },
+          "isExternalLogonProvider": {
+            "type": "boolean"
+          },
+          "hashedPassword": {
+            "type": "string",
+            "format": "byte",
+            "nullable": true
+          },
+          "isSystemUser": {
+            "type": "boolean"
+          },
+          "isEmployee": {
+            "type": "boolean"
+          },
+          "isSalesperson": {
+            "type": "boolean"
+          },
+          "userPreferences": {
+            "type": "string",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "faxNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "photo": {
+            "type": "string",
+            "format": "byte",
+            "nullable": true
+          },
+          "customFields": {
+            "type": "string",
+            "nullable": true
+          },
+          "otherLanguages": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastEditedBy": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/City"
+            },
+            "nullable": true
+          },
+          "deliveryMethods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryMethod"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StockItem": {
+        "type": "object",
+        "properties": {
+          "stockItemId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stockItemName": {
+            "type": "string",
+            "nullable": true
+          },
+          "supplierId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "colorId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "unitPackageId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "outerPackageId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "brand": {
+            "type": "string",
+            "nullable": true
+          },
+          "size": {
+            "type": "string",
+            "nullable": true
+          },
+          "leadTimeDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quantityPerOuter": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isChillerStock": {
+            "type": "boolean"
+          },
+          "barcode": {
+            "type": "string",
+            "nullable": true
+          },
+          "taxRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "unitPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "recommendedRetailPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "typicalWeightPerUnit": {
+            "type": "number",
+            "format": "double"
+          },
+          "marketingComments": {
+            "type": "string",
+            "nullable": true
+          },
+          "internalComments": {
+            "type": "string",
+            "nullable": true
+          },
+          "photo": {
+            "type": "string",
+            "format": "byte",
+            "nullable": true
+          },
+          "customFields": {
+            "type": "string",
+            "nullable": true
+          },
+          "tags": {
+            "type": "string",
+            "nullable": true
+          },
+          "searchDetails": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastEditedBy": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderLines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            },
+            "nullable": true
+          },
+          "stockItemHolding": {
+            "$ref": "#/components/schemas/StockItemHolding"
+          },
+          "supplier": {
+            "$ref": "#/components/schemas/Supplier"
+          }
+        },
+        "additionalProperties": false
+      },
+      "StockItemHolding": {
+        "type": "object",
+        "properties": {
+          "stockItemId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quantityOnHand": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "binLocation": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastStocktakeQuantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastCostPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "reorderLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "targetStockLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastEditedBy": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastEditedWhen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stockItem": {
+            "$ref": "#/components/schemas/StockItem"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Supplier": {
+        "type": "object",
+        "properties": {
+          "supplierId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "supplierName": {
+            "type": "string",
+            "nullable": true
+          },
+          "supplierCategoryId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "primaryContactPersonId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "alternateContactPersonId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "deliveryMethodId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "deliveryCityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "postalCityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "supplierReference": {
+            "type": "string",
+            "nullable": true
+          },
+          "bankAccountName": {
+            "type": "string",
+            "nullable": true
+          },
+          "bankAccountBranch": {
+            "type": "string",
+            "nullable": true
+          },
+          "bankAccountCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "bankAccountNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "bankInternationalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "paymentDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "internalComments": {
+            "type": "string",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "faxNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "websiteUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryAddressLine1": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryAddressLine2": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryPostalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalAddressLine1": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalAddressLine2": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalPostalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastEditedBy": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stockItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StockItem"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -409,6 +1252,12 @@
     },
     {
       "name": "Orders"
+    },
+    {
+      "name": "Stock"
+    },
+    {
+      "name": "Supplier"
     },
     {
       "name": "WeatherForecast"

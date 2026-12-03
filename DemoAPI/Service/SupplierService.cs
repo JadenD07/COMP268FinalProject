@@ -1,6 +1,7 @@
 ﻿using DemoAPI.Repositories;
 using DemoAPI.Data.DTOs;
 using DemoAPI.Models;
+
 namespace DemoAPI.Service
 {
     public class SupplierService : ISupplierService
@@ -16,9 +17,8 @@ namespace DemoAPI.Service
             var suppliers = await _repository.GetAllSuppliersAsync();
             return suppliers.Select(s => new SupplierDTO
             {
-                SupplierID = s.SupplierID,
-                SupplierName = s.SupplierName,
-                SupplierCategory = s.SupplierCategory
+                SupplierId = s.SupplierId,
+                SupplierName = s.SupplierName
             });
         }
         public async Task<SupplierDTO> GetSupplierByIdAsync(int id)
@@ -30,9 +30,8 @@ namespace DemoAPI.Service
             }
             return new SupplierDTO
             {
-                SupplierID = supplier.SupplierID,
-                SupplierName = supplier.SupplierName,
-                SupplierCategory = supplier.SupplierCategory
+                SupplierId = supplier.SupplierId,
+                SupplierName = supplier.SupplierName
             };
         }
         public async Task<SupplierDTO> GetSupplierByStockItemIdAsync(int stockItemId)
@@ -44,9 +43,19 @@ namespace DemoAPI.Service
             }
             return new SupplierDTO
             {
-                SupplierID = supplier.SupplierID,
+                SupplierId = supplier.SupplierId,
                 SupplierName = supplier.SupplierName,
-                SupplierCategory = supplier.SupplierCategory
+                StockItems = supplier.StockItems.Select(si => new StockItemDTO
+                {
+                    StockItemId = si.StockItemId,
+                    StockItemName = si.StockItemName,
+                    SupplierId = si.SupplierId,
+                    StockItemHolding = si.StockItemHolding == null ? null : new StockItemHoldingDTO
+                    {
+                        StockItemId = si.StockItemHolding.StockItemId,
+                        QuantityOnHand = si.StockItemHolding.QuantityOnHand,
+                    }
+                }).ToList()
             };
         }
     }

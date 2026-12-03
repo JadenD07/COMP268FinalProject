@@ -13,10 +13,23 @@ namespace DemoAPI.Service
         public async Task<IEnumerable<StockItemDTO>> GetAllStockAsync()
         {
             var stockItems = await _repository.GetAllStockAsync();
-            return stockItems.Select(item => new StockItemDTO
+            var stockItemDTOs = stockItems.Select(item => new StockItemDTO
             {
-                // Map properties from StockItem to StockItemDTO
+                StockItemId = item.StockItemId,
+                StockItemName = item.StockItemName,
+                SupplierId = item.SupplierId,
+                Status = item.StockItemHolding == null ? "OutOfStock" : GetStockStatus(item.StockItemHolding.QuantityOnHand, item.StockItemHolding.ReorderLevel),
+                StockItemHolding = item.StockItemHolding ==null ? null: 
+                    new StockItemHoldingDTO
+                {
+                    QuantityOnHand = item.StockItemHolding.QuantityOnHand,
+                    ReorderLevel = item.StockItemHolding.ReorderLevel,
+                    TargetStockLevel = item.StockItemHolding.TargetStockLevel,
+                    BinLocation = item.StockItemHolding.BinLocation,
+                    StockItemId = item.StockItemHolding.StockItemId
+                }
             });
+            return stockItemDTOs;
         }
         public async Task<StockItemDTO> GetStockByIdAsync(int id)
         {
@@ -27,16 +40,20 @@ namespace DemoAPI.Service
             }
             return new StockItemDTO
             {
-                // Map properties from StockItem to StockItemDTO
+                StockItemId = stockItem.StockItemId,
+                StockItemName = stockItem.StockItemName,
+                SupplierId = stockItem.SupplierId,
+                Status = stockItem.StockItemHolding == null ? "OutOfStock" : GetStockStatus(stockItem.StockItemHolding.QuantityOnHand, stockItem.StockItemHolding.ReorderLevel),
+                StockItemHolding = stockItem.StockItemHolding == null ? null :
+                    new StockItemHoldingDTO
+                    {
+                        QuantityOnHand = stockItem.StockItemHolding.QuantityOnHand,
+                        ReorderLevel = stockItem.StockItemHolding.ReorderLevel,
+                        TargetStockLevel = stockItem.StockItemHolding.TargetStockLevel,
+                        BinLocation = stockItem.StockItemHolding.BinLocation,
+                        StockItemId = stockItem.StockItemHolding.StockItemId
+                    }
             };
-        }
-        public async Task<IEnumerable<StockItemDTO>> GetStockByStockItemIdAsync(int stockItemId)
-        {
-            var stockItems = await _repository.GetStockByStockItemIdAsync(stockItemId);
-            return stockItems.Select(item => new StockItemDTO
-            {
-                // Map properties from StockItem to StockItemDTO
-            });
         }
         public async Task<StockItemDTO> UpdateStockAsync(StockItem stock)
         {
@@ -45,6 +62,21 @@ namespace DemoAPI.Service
             {
                 // Map properties from StockItem to StockItemDTO
             };
+        }
+
+        private string GetStockStatus(int quantity, int reorderLevel)
+        {
+            if(quantity <= 0)
+            {
+                return "OutOfStock";
+            }
+
+            if(quantity <= reorderLevel)
+            {
+                return "Low";
+            }
+
+            return "High";
         }
     }
 }
