@@ -6,6 +6,5 @@ namespace DemoAPI.Repositories
     {
         Task<IEnumerable<StockItem>> GetAllStockAsync();
         Task<StockItem> GetStockByIdAsync(int id);
-        Task<StockItem> UpdateStockAsync(StockItem stock);
     }
 }

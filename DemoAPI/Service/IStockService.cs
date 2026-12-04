@@ -6,6 +6,5 @@ namespace DemoAPI.Service
     {
         Task<IEnumerable<StockItemDTO>> GetAllStockAsync();
         Task<StockItemDTO> GetStockByIdAsync(int id);
-        Task<StockItemDTO> UpdateStockAsync(StockItem stock);
     }
 }

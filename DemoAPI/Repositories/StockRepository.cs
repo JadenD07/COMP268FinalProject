@@ -22,12 +22,5 @@ namespace DemoAPI.Repositories
         {
             return await _context.StockItems.Include(s => s.StockItemHolding).FirstOrDefaultAsync(s => s.StockItemId == id);
         }
-
-        public async Task<StockItem> UpdateStockAsync(StockItem stock)
-        {
-            _context.StockItems.Update(stock);
-            await _context.SaveChangesAsync();
-            return stock;
-        }
     }
 }

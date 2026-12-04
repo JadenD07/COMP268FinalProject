@@ -66,15 +66,6 @@ namespace DemoAPI.Service
                     }
             };
         }
-        public async Task<StockItemDTO> UpdateStockAsync(StockItem stock)
-        {
-            var updatedStock = await _repository.UpdateStockAsync(stock);
-            return new StockItemDTO
-            {
-                // Map properties from StockItem to StockItemDTO
-            };
-        }
-
         private string GetStockStatus(int quantity, int reorderLevel)
         {
             if (quantity <= 0)

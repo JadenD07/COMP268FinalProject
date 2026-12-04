@@ -32,20 +32,5 @@ namespace DemoAPI.Controllers
             }
             return Ok(stock);
         }
-
-        [HttpPut]
-        public async Task<IActionResult> UpdateStock([FromBody] StockItem stock)
-        {
-            if (stock == null)
-            {
-                return BadRequest();
-            }
-            var updatedStock = await _service.UpdateStockAsync(stock);
-            if (updatedStock == null)
-            {
-                return NotFound();
-            }
-            return Ok(updatedStock);
-        }
     }
 }

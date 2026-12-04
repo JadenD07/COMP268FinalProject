@@ -135,22 +135,6 @@
   },
   {
     "ContainingType": "DemoAPI.Controllers.StockController",
-    "Method": "UpdateStock",
-    "RelativePath": "api/Stock",
-    "HttpMethod": "PUT",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "stock",
-        "Type": "DemoAPI.Models.StockItem",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "DemoAPI.Controllers.StockController",
     "Method": "GetStockById",
     "RelativePath": "api/Stock/{id}",
     "HttpMethod": "GET",
