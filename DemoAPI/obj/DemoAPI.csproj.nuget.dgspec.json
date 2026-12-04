@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\DemoAPI.csproj": {}
+    "C:\\Users\\hkp14\\OneDrive\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\DemoAPI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\DemoAPI.csproj": {
+    "C:\\Users\\hkp14\\OneDrive\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\DemoAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\DemoAPI.csproj",
+        "projectUniqueName": "C:\\Users\\hkp14\\OneDrive\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\DemoAPI.csproj",
         "projectName": "DemoAPI",
-        "projectPath": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\DemoAPI.csproj",
-        "packagesPath": "C:\\Users\\jaden\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\jaden\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\obj\\",
+        "projectPath": "C:\\Users\\hkp14\\OneDrive\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\DemoAPI.csproj",
+        "packagesPath": "C:\\Users\\hkp14\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\hkp14\\OneDrive\\Documents\\GitHub\\COMP268FinalProject\\DemoAPI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\jaden\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\hkp14\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {

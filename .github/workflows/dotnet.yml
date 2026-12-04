@@ -29,7 +29,7 @@ jobs:
         run: dotnet build DemoAPI/DemoAPI.csproj --no-restore --configuration Release
 
       - name: Check formatting
-        run: dotnet format DemoAPI/DemoAPI.csproj --verify-no-changes
+        run: dotnet format DemoAPI/DemoAPI.csproj --verify-no-changes --no-restore
 
       - name: Publish
         run: dotnet publish DemoAPI/DemoAPI.csproj --no-build --configuration Release --output ./publish
