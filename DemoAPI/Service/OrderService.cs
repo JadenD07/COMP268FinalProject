@@ -26,7 +26,7 @@ namespace DemoAPI.Service
                     OrderId = ol.OrderId,
                     Description = ol.Description,
                     Quantity = ol.Quantity,
-                    UnitPrice = (decimal)ol.UnitPrice
+                    UnitPrice = ol.UnitPrice
                 }).ToList()
             }).ToList();
             return orderDTOs;
@@ -49,7 +49,7 @@ namespace DemoAPI.Service
                     OrderId = ol.OrderId,
                     Description = ol.Description,
                     Quantity = ol.Quantity,
-                    UnitPrice = (decimal)ol.UnitPrice
+                    UnitPrice = ol.UnitPrice
                 }).ToList()
             };
         }
@@ -69,7 +69,7 @@ namespace DemoAPI.Service
                     OrderId = ol.OrderId,
                     Description = ol.Description,
                     Quantity = ol.Quantity,
-                    UnitPrice = (decimal)ol.UnitPrice
+                    UnitPrice = ol.UnitPrice
                 }).ToList()
             }).ToList();
             return orderDTOs;

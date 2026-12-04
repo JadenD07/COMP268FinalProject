@@ -1,0 +1,42 @@
+# WWI-API build pipeline - Team Diamond
+name: WWI-API Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # Allow manual runs.
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x # Matches net10.0.
+
+      # Run commands against the API project.
+      - name: Restore dependencies
+        run: dotnet restore DemoAPI/DemoAPI.csproj
+
+      - name: Build
+        run: dotnet build DemoAPI/DemoAPI.csproj --no-restore --configuration Release
+
+      - name: Check formatting
+        run: dotnet format DemoAPI/DemoAPI.csproj --verify-no-changes --no-restore
+
+      - name: Publish
+        run: dotnet publish DemoAPI/DemoAPI.csproj --no-build --configuration Release --output ./publish
+
+      # Save the published API for download.
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wwi-api
+          path: ./publish
