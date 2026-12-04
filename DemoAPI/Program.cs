@@ -16,10 +16,16 @@ builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 //register the repository in the DI container
 builder.Services.AddScoped<IOrdersRepository, OrderRepository>();
 
+builder.Services.AddScoped<IStockRepository, StockRepository>();
+builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
+
 builder.Services.AddDbContext<WideWorldContext>(options => options.UseSqlServer("WWIConString"));
 
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
+
+builder.Services.AddScoped<IStockService, StockService>();
+builder.Services.AddScoped<ISupplierService, SupplierService>();
 
 // Add services to the container.
 //registers services
